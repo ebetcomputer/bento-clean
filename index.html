@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BentoClean</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+     <!-- feather icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Bento<span>Clean</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#ulasan">Ulasan</a></li>
+            <li><a href="#booking" class="btn-booking">Booking</a></li>
+            <li><a href="#foot">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Cucian Bersih, Hidup Lebih Happy!</h1>
+        <p>Layanan laundry profesional dengan antar-jemput gratis.</p>
+        <div class="jam-kerja">
+            <i class="fas fa-clock"></i> Jam Operasional: <strong>08:00 - 20:00</strong>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery Kami</h2>
+        <div class="gallery-container">
+            <div class="img-card"><img src="img/room.jpg" alt="Proses Cuci"></div>
+            <div class="img-card"><img src="img/laundry.jpg" alt="Setrika Uap"></div>
+            <div class="img-card"><img src="img/laundry.jpg" alt="Hasil Rapih"></div>
+        </div>
+    </section>
+
+    <section id="harga" class="price-section">
+    <div class="container">
+        <h2>Daftar Layanan & Harga</h2>
+        <p class="subtitle">Harga terbaik untuk hasil yang maksimal</p>
+
+        <div class="price-tables">
+            <div class="price-card">
+                <h3>Cuci Kiloan</h3>
+                <table>
+                    <tr>
+                        <td>Cuci Kering Lipat</td>
+                        <td>Rp 6.000/kg</td>
+                    </tr>
+                    <tr>
+                        <td>Cuci Setrika</td>
+                        <td>Rp 8.000/kg</td>
+                    </tr>
+                    <tr>
+                        <td>Setrika Saja</td>
+                        <td>Rp 5.000/kg</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="price-card featured">
+                <div class="badge">Populer</div>
+                <h3>Cuci Satuan</h3>
+                <table>
+                    <tr>
+                        <td>Bedcover Besar</td>
+                        <td>Rp 35.000</td>
+                    </tr>
+                    <tr>
+                        <td>Selimut/Gorden</td>
+                        <td>Rp 20.000</td>
+                    </tr>
+                    <tr>
+                        <td>Jas / Blazer</td>
+                        <td>Rp 25.000</td>
+                    </tr>
+                    <tr>
+                        <td>Sepatu Canvas</td>
+                        <td>Rp 30.000</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="price-card">
+                <h3>Layanan Kilat</h3>
+                <table>
+                    <tr>
+                        <td>Express (6 Jam)</td>
+                        <td>2x Harga Normal</td>
+                    </tr>
+                    <tr>
+                        <td>Fast (1 Hari)</td>
+                        <td>1.5x Harga Normal</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="kalkulator" class="calc-section">
+    <div class="calc-container">
+        <h3><i class="fas fa-calculator"></i> Simulasi Biaya Laundry</h3>
+        <div class="calc-grid">
+            <div class="input-group">
+                <label>Pilih Layanan</label>
+                <select id="calcLayanan" onchange="hitungTotal()">
+                    <option value="6000">Cuci Kering Lipat (Rp 6.000/kg)</option>
+                    <option value="8000">Cuci Setrika (Rp 8.000/kg)</option>
+                    <option value="5000">Setrika Saja (Rp 5.000/kg)</option>
+                    <option value="35000">Bedcover Besar (Rp 35.000/pcs)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label id="labelJumlah">Berat (Kg) / Jumlah (Pcs)</label>
+                <input type="number" id="jumlah" value="1" min="1" oninput="hitungTotal()">
+            </div>
+        </div>
+
+        <div class="total-display">
+            <span>Estimasi Total:</span>
+            <h2 id="totalHarga">Rp 6.000</h2>
+        </div>
+    </div>
+</section>
+
+    <section id="booking">
+        <h2>Booking Antar-Jemput</h2>
+        <form id="whatsappForm">
+            <input type="text" id="nama" placeholder="Nama Lengkap" required>
+            <input type="text" id="alamat" placeholder="Alamat Penjemputan" required>
+            <select id="layanan">
+                <option value="Cuci Komplit">Cuci Komplit</option>
+                <option value="Cuci Kering">Cuci Kering</option>
+                <option value="Setrika Saja">Setrika Saja</option>
+            </select>
+            <button type="submit" class="btn-wa">Kirim via WhatsApp <i class="fab fa-whatsapp"></i></button>
+        </form>
+    </section>
+
+
+    <section id="ulasan" class="ulasan-section">
+    <div class="container">
+        <h2>Ulasan Pelanggan</h2>
+        <p class="subtitle">Berikan masukan Anda agar kami terus berkembang</p>
+
+        <div class="ulasan-form">
+            <h3>Tulis Ulasan</h3>
+            <form id="commentForm">
+                <input type="text" id="reviewerName" placeholder="Nama Anda" required>
+                <div class="rating-input">
+                    <span>Rating: </span>
+                    <select id="reviewerRating">
+                        <option value="5">⭐⭐⭐⭐⭐ (Sangat Puas)</option>
+                        <option value="4">⭐⭐⭐⭐ (Puas)</option>
+                        <option value="3">⭐⭐⭐ (Cukup)</option>
+                        <option value="2">⭐⭐ (Buruk)</option>
+                        <option value="1">⭐ (Sangat Buruk)</option>
+                    </select>
+                </div>
+                <textarea id="reviewerText" placeholder="Tulis pengalaman Anda..." rows="4" required></textarea>
+                <button type="submit" class="btn-submit">Kirim Ulasan</button>
+            </form>
+        </div>
+
+        <div id="ulasanContainer" class="ulasan-grid">
+            <div class="ulasan-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Cepat banget! Pagi dijemput sore sudah rapi."</p>
+                <strong>- Andi Wijaya</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="main-footer">
+    <div id= "foot" class="footer-container">
+        <div class="footer-box">
+            <h3>Bento<span>Clean</span></h3>
+            <p>Layanan laundry profesional dengan standar hotel. Kami menjaga kualitas pakaian Anda dengan sepenuh hati.</p>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i> Jl. Cisinga No. 25, Tasikmalaya</li>
+                <li><i class="fas fa-phone"></i> +62 823-1893-3355</li>
+                <li><i class="fas fa-envelope"></i> info@bentoclean.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#"><i data-feather="instagram"></i></a>
+                <a href="#"><i data-feather="facebook"></i></a>
+                <a href="#"><i data-feather="phone-call"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h3>Jam Operasional</h3>
+            <table class="hours-table">
+                <tr><td>Senin - Sabtu</td><td>08:00 - 20:00</td></tr>
+                <tr><td>Minggu</td><td>09:00 - 17:00</td></tr>
+                <tr><td>Hari Libur</td><td>Tutup</td></tr>
+            </table>
+        </div>
+
+        <div class="footer-box footer-map">
+            <h3>Lokasi Kami</h3>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.916843472097!2d107.60731087453696!3d-6.900547767530635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6501c348645%3A0xea8a41929a9a5a09!2sAmala%20Express%20Laundry%20Bandung!5e0!3m2!1sid!2sid!4v1700000000000" 
+                width="100%" height="180" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BentoClean. Melayani Setulus Hati.</p>
+    </div>
+</footer>
+
+ <!-- feather icons  -->
+    <script>
+      feather.replace();
+    </script>
+    <script src="script.js"></script>
+
+</body>
+</html>

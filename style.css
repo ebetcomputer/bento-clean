@@ -1,0 +1,336 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body { background-color: #f9f9f9; color: #333; }
+
+/* Navbar */
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 10%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky; top: 0; z-index: 1000; font-weight: bold;
+}
+
+.logo { font-size: 20pt; font-weight: bold;}
+.logo span { color: #007bff; font-weight: bold; font-size: 20pt; }
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { text-decoration: none; color: #333; transition: 0.3s; }
+.nav-links a:hover { color: #007bff; }
+
+/* Hero */
+.hero {
+    height: 60vh; background: linear-gradient(rgba(0,123,255,0.1), rgba(0,0,0,0.1)); background-image: url("img/room2.jpg"); background-repeat: no-repeat;
+    background-size: cover; background-position: center; position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 30%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(66, 66, 78) 3% rgba(102, 98, 98, 0) 25%
+  );
+}
+.hero h1, p {
+    color: #f9f9f9;
+    font-size: 20pt;
+    margin-top: 3px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.jam-kerja {
+    color: #f9f9f9;
+    margin-top: 30px;
+}
+/* Gallery Grid */
+.gallery-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px; padding: 20px 10%;
+}
+
+.img-card img { width: 100%; border-radius: 10px; transition: 0.3s; }
+.img-card img:hover { transform: scale(1.05); }
+
+/* Form Booking */
+#booking { padding: 50px 10%; background: #fff; }
+#whatsappForm { display: flex; flex-direction: column; max-width: 500px; margin: auto; }
+input, select { margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; }
+.btn-wa { background: #25d366; color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; }
+
+/* Price Section Styling */
+.price-section {
+    padding: 60px 10%;
+    background-color: #f0f7ff;
+    text-align: center;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.price-tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.price-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    transition: 0.3s;
+}
+
+.price-card:hover {
+    transform: translateY(-10px);
+}
+
+.price-card.featured {
+    border: 2px solid #007bff;
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #007bff;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.price-card h3 {
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+td:last-child {
+    text-align: right;
+    font-weight: bold;
+    color: #333;
+}
+
+.calc-section {
+    padding: 40px 10%;
+    background: #fff;
+}
+
+.calc-container {
+    background: #007bff;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0,123,255,0.3);
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.input-group input, .input-group select {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.total-display {
+    margin-top: 30px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+}
+
+.total-display h2 {
+    font-size: 2.5rem;
+    margin-top: 5px;
+}
+
+/* ulasaan */
+
+.ulasan-section { padding: 60px 10%; background: #fdfdfd; }
+
+/* Form Style */
+.ulasan-form {
+    max-width: 600px;
+    margin: 0 auto 50px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.ulasan-form h3 { margin-bottom: 20px; color: #007bff; }
+
+.ulasan-form input, 
+.ulasan-form select, 
+.ulasan-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.btn-submit {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+/* Ulasan Grid */
+.ulasan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.ulasan-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #007bff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.ulasan-card .stars { color: #f1c40f; margin-bottom: 10px; }
+.ulasan-card p { font-style: italic; margin-bottom: 10px; color: #555; }
+
+/* Footer Styles */
+.main-footer {
+    background-color: #222;
+    color: #fff;
+    padding: 60px 10% 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.footer-box h3 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.footer-box p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info li {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.contact-info i {
+    color: #007bff;
+    margin-right: 10px;
+}
+
+/* Social Media Icons */
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #007bff;
+    transform: translateY(-5px);
+}
+
+/* Jam Kerja Table */
+.hours-table {
+    width: 100%;
+    color: #ccc;
+}
+
+.hours-table td {
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* Responsif untuk Map */
+@media (max-width: 768px) {
+    .main-footer {
+        text-align: center;
+    }
+    .hours-table td {
+        text-align: center;
+    }
+}
+
+/* Responsif untuk HP */
+@media (max-width: 600px) {
+    .calc-grid { grid-template-columns: 1fr; }
+}
